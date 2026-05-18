@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Goods</title>
+    <link rel="stylesheet" type="text/css" href="/style.css"/>
+</head>
+<body>
+
+<h2>Goods Inventory List</h2>
+<div class="search-container">
+    <form th:action="@{/goods}" method="get" class="search-form">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search goods..." required />
+        <button type="submit" class="btn-search">Search</button>
+        <a th:href="@{/goods}" class="btn-clear">Clear</a>
+    </form>
+</div>
+
+<a href="/goods/new">Add New Good</a>
+
+<table border="1" cellpadding="8" cellspacing="0" style="margin-top:20px;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="good : ${goods}">
+            <td th:text="${good.id}">ID</td>
+            <td th:text="${good.name}">Name</td>
+            <td th:text="${good.category}">Category</td>
+            <td th:text="${good.price}">Price</td>
+            <td th:text="${good.stockQuantity}">Stock</td>
+            <td>
+                <a th:href="@{/goods/edit/{id}(id=${good.id})}">Edit</a> | 
+                <a th:href="@{/goods/delete/{id}(id=${good.id})}">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

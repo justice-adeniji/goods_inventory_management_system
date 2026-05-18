@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Good</title>
+    <link rel="stylesheet" type="text/css" href="/style.css"/>
+</head>
+<body>
+
+<h2 th:text="${good.id == 0} ? 'Add New Good' : 'Edit Good'">Add Good</h2>
+
+<form th:action="@{/goods/save}" th:object="${good}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Item Name:</label><br/>
+    <input type="text" th:field="*{name}" />
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red;"></p>
+    <br/>
+
+    <label>Category:</label><br/>
+    <input type="text" th:field="*{category}" />
+    <p th:if="${#fields.hasErrors('category')}" th:errors="*{category}" style="color:red;"></p>
+    <br/>
+
+    <label>Price:</label><br/>
+    <input type="number" step="0.01" th:field="*{price}" />
+    <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color:red;"></p>
+    <br/>
+
+    <label>Stock Quantity:</label><br/>
+    <input type="number" th:field="*{stockQuantity}" />
+    <p th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}" style="color:red;"></p>
+    <br/>
+
+    <button type="submit">Save Good</button>
+</form>
+
+<br/>
+<a href="/goods">Back to Inventory</a>
+
+</body>
+</html>
