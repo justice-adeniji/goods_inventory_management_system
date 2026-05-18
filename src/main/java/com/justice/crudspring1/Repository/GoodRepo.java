@@ -12,3 +12,5 @@ public interface GoodRepo extends JpaRepository<Good, Integer> {
     @Query("SELECT g FROM Good g WHERE g.name LIKE %?1% OR g.category LIKE %?1%")
     List<Good> searchGoods(String keyword);
 }
+
+
