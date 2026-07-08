@@ -11,15 +11,19 @@ import jakarta.validation.constraints.*;
 public class Good {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private int id; 
+
     @NotBlank(message = "Item name is required")
     @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
     private String name;
+
     @NotBlank(message = "Category is required")
     private String category;
+
     @NotNull(message = "Price is required")
     @DecimalMin(value = "0.01", message = "Price must be greater than zero")
     private double price;
+    
     @NotNull(message = "Stock is required")
     @Min(value = 0, message = "Stock cannot be negative")
     private int stockQuantity;
